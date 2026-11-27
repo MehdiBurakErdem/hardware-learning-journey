@@ -2,6 +2,8 @@
 
 Bu proje, daha önce Logisim Evolution'da hazırladığım `mini_bilgisayar8.circ` devresinin Verilog ile yeniden kurulmuş eğitim versiyonudur.
 
+Özgün Logisim devre dosyası da bu klasörde bulunuyor: mini_bilgisayar8.circ.
+
 Projeyi hazırlarken PC, ROM, Control Unit, Register File ve ALU'nun birbirine nasıl bağlandığını inceledim. Testbench ve GTKWave kullanarak komutları, kontrol sinyallerini ve clock kenarlarında değişen değerleri simülasyonda takip ettim.
 
 ## Temel çalışma akışı
@@ -14,6 +16,17 @@ Projeyi hazırlarken PC, ROM, Control Unit, Register File ve ALU'nun birbirine n
 6. ALU, seçilen işlemi yapar.
 7. `RegWrite` aktifse sonuç hedef register'a clock'un yükselen kenarında yazılır.
 
+```mermaid
+flowchart LR
+    PC[Program Counter] --> ROM[Instruction ROM]
+    ROM --> CU[Control Unit]
+    ROM --> RF[Register File]
+    CU -->|ALUOp / RegWrite| ALU[ALU]
+    RF -->|A / B| ALU
+    ALU -->|Result| RF
+    CU -->|RegWrite| RF
+    PC -->|Address| ROM
+```
 ## Komut biçimi
 
 | Bit aralığı | Alan |
@@ -79,3 +92,4 @@ Testbench simülasyon içindir ve FPGA'ya yüklenmez. Bu çalışma Logisim devr
 - Kombinasyonel işlemler ile clock kenarında güncellenen durumları ayırt etmek.
 - Icarus Verilog ile derleme ve simülasyon yapmak.
 - GTKWave ile sinyal değişimlerini inceleyerek hata ayıklamak.
+
