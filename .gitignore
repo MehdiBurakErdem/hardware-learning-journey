@@ -1,0 +1,5 @@
+# Generated simulation outputs
+*.out
+*.vvp
+*.vcd
+.run-verilog/
